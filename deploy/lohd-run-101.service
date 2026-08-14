@@ -1,0 +1,25 @@
+[Unit]
+Description=LOHD RUN 101 game server (Node.js + Express)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=lohdrun
+Group=lohdrun
+WorkingDirectory=/var/www/lohd-run-101
+EnvironmentFile=/var/www/lohd-run-101/.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=5
+
+# ---- hardening พื้นฐาน ----
+# แอปนี้ไม่เขียนไฟล์ลงดิสก์เลย (log ออกทาง stdout -> journald, state อยู่ใน PostgreSQL)
+# จึงล็อกทั้งระบบไฟล์เป็น read-only ได้โดยไม่ต้องเปิด ReadWritePaths เพิ่ม
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

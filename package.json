@@ -1,0 +1,27 @@
+{
+  "name": "lohd-run-101",
+  "version": "1.0.0",
+  "description": "ปลาหลดรั้น 101 (LOHD RUN 101) — Thai endless-runner web game with a Node.js/Express + PostgreSQL leaderboard backend.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "migrate": "node-pg-migrate",
+    "migrate:up": "node-pg-migrate up",
+    "migrate:down": "node-pg-migrate down",
+    "migrate:create": "node-pg-migrate create"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "node-pg-migrate": "^7.6.1",
+    "pg": "^8.12.0"
+  }
+}
